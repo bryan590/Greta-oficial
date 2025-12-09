@@ -1,12 +1,31 @@
 import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import { ArrowRight, ArrowUpRight, Briefcase, Layers, Facebook, Instagram, Twitter, Linkedin, Youtube, Zap, Shield, BarChart3, Users, Globe, Play, CheckCircle2, PieChart, FileText } from 'lucide-react';
 
-import Header from './components/Header';
-import Button from './components/Button';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { ArrowRight, ArrowUpRight, Briefcase, Facebook, Instagram, Twitter, Linkedin, Youtube,Users, Globe, CheckCircle2, PieChart, FileText } from 'lucide-react';
+
 import Team from './components/Team';
+import Header from './components/Header';
+
+// Imagenes
+import HeroSectionImage from '@/assets/images/hero-section.png';
+
+import PrismaSectionImage from '@/assets/images/projects/prisma-section.png';
+import PrismaLogoImage from '@/assets/images/projects/prisma-logo.png';
+
+import RegulusSectionImage from '@/assets/images/projects/regulus-section.png';
+import RegulusLogoImage from '@/assets/images/projects/regulus-logo.png';
+
+// Clientes
+import AlfaparfLogoImage from '@/assets/images/clients/alfaparf.png';
+import AxonLogoImage from '@/assets/images/clients/axon.png';
+import NexaLogoImage from '@/assets/images/clients/nexa.png';
+import PetrotalLogoImage from '@/assets/images/clients/petrotal.png';
+import RansaLogoImage from '@/assets/images/clients/ransa.png';
+
+
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +36,7 @@ const App: React.FC = () => {
   const frameworksRef = useRef<HTMLDivElement>(null);
   const productsSectionRef = useRef<HTMLDivElement>(null);
   const productsSliderContainerRef = useRef<HTMLDivElement>(null);
-
+  
   useGSAP(() => {
     // General Fade Up Animation
     const sections = gsap.utils.toArray<HTMLElement>('.animate-fade-up');
@@ -96,7 +115,6 @@ const App: React.FC = () => {
     }
 
     // Products Vertical Slider with Gap
-    // Products Vertical Slider with Gap
     if (productsSliderContainerRef.current) {
       const slider = productsSliderContainerRef.current.querySelector('.products-slider') as HTMLElement;
 
@@ -119,22 +137,11 @@ const App: React.FC = () => {
 
   // Define Logo Components for reuse in the loop
   const logos = [
-    <div className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group">
-      <div className="w-8 h-8 bg-gray-600 group-hover:bg-[#585858] transform -skew-x-12 transition-colors"></div>
-      <span className="text-2xl font-bold text-gray-600 group-hover:text-[#585858] transition-colors font-heading">PetroTal</span>
-    </div>,
-    <div className="flex items-center gap-1 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group">
-      <Globe size={32} className="text-gray-600 group-hover:text-[#00558F] transition-colors" strokeWidth={1.5} />
-      <span className="text-2xl font-bold text-gray-600 group-hover:text-[#00558F] tracking-widest uppercase transition-colors font-heading">Ransa</span>
-    </div>,
-    <div className="w-48 flex flex-col items-center justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group">
-      <span className="text-3xl font-serif italic font-bold text-gray-600 group-hover:text-black transition-colors">Alfaparf</span>
-      <span className="text-[0.6rem] uppercase tracking-widest text-gray-400 self-end mr-4 font-sans">Milano</span>
-    </div>,
-    <div className="flex items-end w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group">
-      <span className="text-4xl font-black text-gray-600 group-hover:text-[#231F20] leading-none transition-colors font-heading">nexa</span>
-      <div className="w-3 h-3 bg-[#ff5757] rounded-full mb-1 ml-1"></div>
-    </div>
+    <img className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group" src={NexaLogoImage} alt="nexa" />,
+    <img className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group" src={AlfaparfLogoImage} alt="alfaparf" />,
+    <img className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group" src={AxonLogoImage} alt="axon" />,
+    <img className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group" src={PetrotalLogoImage} alt="petrotal" />,
+    <img className="flex items-center gap-2 w-48 justify-center grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 group" src={RansaLogoImage} alt="ransa" />,
   ];
 
   // Create set of 12 (3 sets of 4)
@@ -205,7 +212,7 @@ const App: React.FC = () => {
 
           <div className="hero-image w-full bg-[#111] rounded-[2rem] aspect-[4/3] md:aspect-[21/9] overflow-hidden shadow-2xl relative group">
             <img
-              src="https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80"
+              src={HeroSectionImage}
               alt="Greta Team Collaboration"
               className="w-full h-full object-cover grayscale opacity-90 group-hover:opacity-75 transition-all duration-700"
             />
@@ -267,18 +274,18 @@ const App: React.FC = () => {
       </section>
 
       {/* FRAMEWORKS SECTION (STACKED CARDS) */}
-      <section id="frameworks" className="py-20 md:py-32 bg-white overflow-hidden relative z-30">
-        <div className="max-w-[1400px] mx-auto px-6">
+      <section id="frameworks" className="py-20 md:py-32 bg-white overflow-hidden relative z-30  bg-white">
+        <div className="max-w-[1400px] mx-auto px-6 bg-white">
           <div className="text-center mb-12 md:mb-16 animate-fade-up">
             <span className="text-xs font-heading font-bold uppercase tracking-[0.2em] text-gray-400 mb-2 block">Frameworks</span>
             <h2 className="text-3xl md:text-5xl font-heading font-normal text-greta-dark tracking-tight">Metodologías propias</h2>
           </div>
 
-          <div ref={frameworksRef} className="max-w-[1200px] mx-auto h-[600px] relative overflow-hidden">
+          <div ref={frameworksRef} className="max-w-[1200px] mx-auto h-[600px] relative overflow-hidden  bg-white">
             {frameworkItems.map((item, index) => (
               <div
                 key={index}
-                className="framework-card absolute inset-0 w-full h-full bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-gray-100 flex flex-col md:flex-row"
+                className="framework-card absolute inset-0 w-full h-full bg-white rounded-[2.5rem]  overflow-hidden border border-gray-100 flex flex-col md:flex-row"
                 style={{ zIndex: 30 - index }}
               >
                 {/* Image Side */}
@@ -314,8 +321,8 @@ const App: React.FC = () => {
       </section>
 
       {/* PRODUCTS SECTION */}
-      <section id="products" ref={productsSectionRef} className="py-24 md:py-32 bg-white flex flex-col relative z-40">
-        <div className="max-w-[1200px] mx-auto w-full flex flex-col">
+      <section id="products" ref={productsSectionRef} className="py-24 md:py-32 bg-white overflow-hidden relative z-40">
+        <div className="max-w-[1200px] mx-auto w-full">
           {/* Header Area */}
           <div className="text-center mb-16 flex-shrink-0 animate-fade-up px-6 relative z-10">
             <span className="text-xs font-heading font-bold uppercase tracking-[0.2em] text-gray-400 mb-6 block">Productos</span>
@@ -328,7 +335,6 @@ const App: React.FC = () => {
           {/* Slider Container Pinned Window - Increased height and added padding */}
           <div ref={productsSliderContainerRef} className="w-full h-[592px] overflow-hidden relative px-6 py-[30px]">
             <div className="products-slider w-full flex flex-col gap-[60px]">
-
               {/* SLIDE 1: PRISMA */}
               <div className="product-slide h-[532px] w-full flex-shrink-0 flex items-center justify-center">
                 <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-24 items-center w-full h-full">
@@ -336,7 +342,7 @@ const App: React.FC = () => {
                   <div className="order-2 lg:order-1 w-full flex flex-col justify-center h-[55%] lg:h-full">
                     <div className="flex items-center gap-3 mb-4 lg:mb-8">
                       <div className="text-3xl lg:text-4xl font-heading font-normal text-[#5C88DA] tracking-tighter flex items-center">
-                        <span className="text-4xl lg:text-5xl mr-1">▲</span> PRISMA
+                        <img className="h-16 lg:h-16 mr-1" src={PrismaLogoImage} />
                       </div>
                     </div>
 
@@ -363,96 +369,26 @@ const App: React.FC = () => {
                   </div>
 
                   {/* Image Right */}
-                  <div className="order-1 lg:order-2 bg-[#5C88DA] rounded-[2rem] lg:rounded-[2.5rem] p-6 lg:p-12 pt-12 lg:pt-16 relative overflow-hidden h-[45%] lg:h-full w-full flex justify-center items-end shadow-2xl shadow-blue-100">
-                    <div className="text-white text-center absolute top-6 lg:top-10 left-0 w-full px-8 z-10">
-                      <p className="text-sm lg:text-lg font-medium opacity-90">Software para abogados desarrollado por abogados.</p>
-                    </div>
-                    <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-
-                    {/* Dashboard Mockup */}
-                    <div className="bg-[#F8FAFC] rounded-t-2xl w-full h-[85%] shadow-[0_-20px_60px_rgba(0,0,0,0.2)] p-4 lg:p-6 overflow-hidden relative transform translate-y-6 hover:translate-y-2 transition-transform duration-700 ease-out">
-                      <div className="flex justify-between items-center mb-4 lg:mb-6 border-b border-gray-200 pb-4">
-                        <div className="flex gap-4">
-                          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-[#5C88DA]"><Users size={16} /></div>
-                          <div className="space-y-1">
-                            <div className="w-16 lg:w-24 h-2 bg-gray-200 rounded-full"></div>
-                            <div className="w-10 lg:w-16 h-2 bg-gray-100 rounded-full"></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-12 gap-6 h-full">
-                        <div className="hidden md:block col-span-3 space-y-3">
-                          {[1, 2, 3, 4].map(i => (
-                            <div key={i} className={`h-10 rounded-lg w-full ${i === 1 ? 'bg-blue-50 border-l-4 border-[#5C88DA]' : 'bg-transparent'}`}></div>
-                          ))}
-                        </div>
-                        <div className="col-span-12 md:col-span-9 space-y-4">
-                          <div className="grid grid-cols-2 gap-4">
-                            <div className="bg-white p-3 lg:p-4 rounded-xl shadow-sm border border-slate-100 h-20 lg:h-24 flex flex-col justify-between">
-                              <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden"><div className="w-[70%] h-full bg-green-400"></div></div>
-                            </div>
-                            <div className="bg-white p-3 lg:p-4 rounded-xl shadow-sm border border-slate-100 h-20 lg:h-24 flex flex-col justify-between">
-                              <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden"><div className="w-[40%] h-full bg-purple-400"></div></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  <img 
+                    className="order-1 lg:order-2 bg-[#5C88DA] rounded-[2rem] lg:rounded-[2.5rem] relative overflow-hidden lg:h-full lg:w-full flex justify-center items-end shadow-2xl shadow-blue-100" 
+                    src={PrismaSectionImage}
+                  />
                 </div>
               </div>
 
               {/* SLIDE 2: REGULUS */}
               <div className="product-slide h-[532px] w-full flex-shrink-0 flex items-center justify-center">
                 <div className="flex flex-col lg:grid lg:grid-cols-2 gap-6 lg:gap-24 items-center w-full h-full">
-                  {/* Image Left */}
-                  <div className="order-1 bg-[#FFA500] rounded-[2rem] lg:rounded-[2.5rem] p-6 lg:p-12 pt-12 lg:pt-16 relative overflow-hidden h-[45%] lg:h-full w-full flex justify-center items-end shadow-2xl shadow-orange-100">
-                    <div className="text-white text-center absolute top-6 lg:top-10 left-0 w-full px-8 z-10">
-                      <p className="text-sm lg:text-lg font-medium opacity-90">Gestión de auditorías simplificada.</p>
-                    </div>
-                    <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+                  
+                  <img 
+                    className="order-1 rounded-[2rem] lg:rounded-[2.5rem] relative overflow-hidden h-[45%] lg:h-full w-full flex justify-center items-end shadow-2xl shadow-orange-100" 
+                    src={RegulusSectionImage}
+                  />
 
-                    {/* Dashboard Mockup */}
-                    <div className="bg-[#FFFBF0] rounded-t-2xl w-full h-[85%] shadow-[0_-20px_60px_rgba(0,0,0,0.2)] p-4 lg:p-6 overflow-hidden relative transform translate-y-6 hover:translate-y-2 transition-transform duration-700 ease-out">
-                      <div className="flex justify-between items-center mb-4 lg:mb-6 border-b border-orange-100 pb-4">
-                        <div className="flex gap-4">
-                          <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-500"><PieChart size={16} /></div>
-                          <div className="space-y-1">
-                            <div className="w-16 lg:w-24 h-2 bg-gray-200 rounded-full"></div>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="space-y-3 lg:space-y-4">
-                        <div className="bg-white p-3 lg:p-4 rounded-xl border border-orange-50 shadow-sm flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="w-4 h-4 rounded-full border-2 border-orange-200"></div>
-                            <div className="w-24 lg:w-40 h-2 bg-gray-100 rounded-full"></div>
-                          </div>
-                          <div className="px-2 py-1 bg-green-100 text-green-600 text-xs rounded-md">Pass</div>
-                        </div>
-                        <div className="bg-white p-3 lg:p-4 rounded-xl border border-orange-50 shadow-sm flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="w-4 h-4 rounded-full border-2 border-orange-200"></div>
-                            <div className="w-16 lg:w-32 h-2 bg-gray-100 rounded-full"></div>
-                          </div>
-                          <div className="px-2 py-1 bg-yellow-100 text-yellow-600 text-xs rounded-md">Review</div>
-                        </div>
-                        <div className="bg-white p-3 lg:p-4 rounded-xl border border-orange-50 shadow-sm flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="w-4 h-4 rounded-full border-2 border-orange-200"></div>
-                            <div className="w-24 lg:w-48 h-2 bg-gray-100 rounded-full"></div>
-                          </div>
-                          <div className="px-2 py-1 bg-red-100 text-red-600 text-xs rounded-md">Fail</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Content Right */}
                   <div className="order-2 w-full flex flex-col justify-center h-[55%] lg:h-full">
                     <div className="flex items-center gap-3 mb-4 lg:mb-8">
                       <div className="text-3xl lg:text-4xl font-heading font-normal text-[#FFA500] tracking-tighter flex items-center">
-                        <span className="text-base text-orange-300 mr-2 uppercase tracking-widest font-bold">●</span> Regulus.
+                        <img src={RegulusLogoImage}/>
                       </div>
                     </div>
 
@@ -595,7 +531,7 @@ const App: React.FC = () => {
             <p className="text-xs text-gray-400 max-w-xs">Laboratorio de ideas y consultoría estratégica tecnológica.</p>
           </div>
 
-          <div className="flex flex-wrap gap-8 md:gap-12 text-sm font-medium text-gray-600">
+          <div className="flex flex-wrap gap-8 md:gap-12 text-sm font-bold text-gray-600">
             {['Services', 'Cases', 'Blog', 'Contact', 'About'].map((item) => (
               <a key={item} href="#" className="hover:text-greta-green transition-colors relative group">
                 {item}
