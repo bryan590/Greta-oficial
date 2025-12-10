@@ -1,26 +1,8 @@
 import React, { useRef } from 'react';
-
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-
-import { TeamMember } from '../types';
-
 import { Linkedin } from 'lucide-react';
-
-import RenzoImage from '@/assets/images/team/renzo.jpg';
-import EnriqueImage from '@/assets/images/team/enrique.jpg';
-import KimberlyImage from '@/assets/images/team/kimberly.jpg';
-import LazaroImage from '@/assets/images/team/lazaro.jpg';
-import RodolfoImage from '@/assets/images/team/rodolfo.jpg';
-
-
-const teamMembers: TeamMember[] = [
-  { id: 1, name: 'Enrique Quispe', role: 'Founder', image: EnriqueImage, linkedin: '' },
-  { id: 2, name: 'Lazaro Vargas', role: 'CCO', image: LazaroImage, linkedin: '' },
-  { id: 3, name: 'Rodolfo Rebagliati', role: 'Project Manager', image: RodolfoImage, linkedin: '' },
-  { id: 4, name: 'Kimberly Soto', role: 'Administración', image: KimberlyImage, linkedin: '' },
-  { id: 5, name: 'Renzo Carrasco', role: 'Administración', image: RenzoImage, linkedin: '' },
-];
+import { teamMembers } from '../data/team';
 
 const Team: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,7 +35,6 @@ const Team: React.FC = () => {
                   alt={member.name}
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700 ease-in-out"
                 />
-                {/* Overlay gradient on hover */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                 <a href={member.linkedin} className="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-[#0077b5] p-2 rounded-full translate-y-12 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 hover:bg-white">
